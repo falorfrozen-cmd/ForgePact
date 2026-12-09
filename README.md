@@ -4,28 +4,33 @@ A one-click control panel for tuning your **offline, single-player** Hero Siege 
 Set monster density, special-content rates and drop multipliers from a small local
 panel; settings are applied live while the game runs and re-applied on every launch.
 
+[![Latest release](https://img.shields.io/github/v/release/falorfrozen-cmd/ForgePact)](https://github.com/falorfrozen-cmd/ForgePact/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/falorfrozen-cmd/ForgePact/total)](https://github.com/falorfrozen-cmd/ForgePact/releases)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+
+## At a glance
+
+- **What it is:** a desktop panel and an in-game plugin that change Hero Siege's own
+  systems: monster density, special content (rifts, portals, Chaos Towers), drop
+  rates, combat stats and dozens of quality-of-life options. Every modifier starts off.
+- **Who uses it:** offline Hero Siege players. Its releases on this page have been
+  downloaded more than 3,300 times.
+- **Actively maintained:** 40 releases since June 2026. After each Hero Siege
+  update the plugin is ported to the new game build, with a test suite in
+  [`tests/`](tests).
+- **Offline only:** it works only with anti-cheat (EAC) off, on a copy of the game
+  you play offline. It never runs online and does not bypass anything.
+- **Install:** download the latest release, run `ForgePact.exe`, press
+  **Install Mod Plugin**, then **Launch Modded Game**. Details are in
+  [How to use](#-how-to-use).
+- **Part of a toolkit:** ForgePact is one module of the
+  [Hero Siege Offline Toolkit](https://github.com/falorfrozen-cmd/hero-siege-offline-toolkit),
+  with [HS Offline Launcher](https://github.com/falorfrozen-cmd/HS-Offline-Launcher)
+  built into its launch button and [HS Offline Tracker](https://github.com/falorfrozen-cmd/HS-Offline-Tracker)
+  built into its Tracker tab.
+- **License:** [AGPL-3.0](LICENSE), including the modified Aurie and YYToolkit it ships.
+
 ## ✨ Features
-
-Dense zones are handled two ways by default: **Reveal full map** marks the
-packs that do not exist yet instead of creating them, and Monster Density's
-extra copies of a spawner are created over the following frames, nearest first.
-The optional **Really spawn every pack on arrival (heavy)** sub-toggle, which
-populates the whole zone early, still lags at high density: its v3 run at 4x
-recorded latest scheduled work at 7.694 seconds and a peak frame interval of
-232.430ms against a five-second target, and those counters do not prove every
-group finished spawning.
-
-The next local candidate shares caller classification within each existing
-creation hook. Its production-body fixture reduced 2000 caller-object reads to
-1000 per 1000 births, preserving nested enemy-chain behavior. This is a lookup
-reduction, not a measured live frame-time improvement. It does not defer native
-map objects, reduce density or add hooks to the player build.
-
-The separate `build.bat profile` candidate measures nine map-generation stages
-alongside AI/hunt/draw paths. Capture can start before preset-data generation;
-the summary retains work before the first frame report. Player builds contain
-none of these diagnostic hooks or the recorder. See
-[capacity behavior and test scope](docs/population-capacity.md).
 
 | Feature | What it does |
 | --- | --- |
@@ -2092,6 +2097,27 @@ copy's appear when it is made, still far outside the screen.
 
 How it works and the measurements:
 [`docs/population-performance-analysis.md`](docs/population-performance-analysis.md#8-rolling-density-copies-2026-09-28).
+
+**Dense zones and frame time.** Dense zones are handled two ways by default:
+**Reveal full map** marks the packs that do not exist yet instead of creating
+them, and Monster Density's extra copies of a spawner are created over the
+following frames, nearest first. The optional **Really spawn every pack on
+arrival (heavy)** sub-toggle, which populates the whole zone early, still lags
+at high density: its v3 run at 4x recorded latest scheduled work at 7.694
+seconds and a peak frame interval of 232.430ms against a five-second target,
+and those counters do not prove every group finished spawning.
+
+The next local candidate shares caller classification within each existing
+creation hook. Its production-body fixture reduced 2000 caller-object reads to
+1000 per 1000 births, preserving nested enemy-chain behavior. This is a lookup
+reduction, not a measured live frame-time improvement. It does not defer native
+map objects, reduce density or add hooks to the player build.
+
+The separate `build.bat profile` candidate measures nine map-generation stages
+alongside AI/hunt/draw paths. Capture can start before preset-data generation;
+the summary retains work before the first frame report. Player builds contain
+none of these diagnostic hooks or the recorder. See
+[capacity behavior and test scope](docs/population-capacity.md).
 
 ## Skill Haste and All Skills
 
